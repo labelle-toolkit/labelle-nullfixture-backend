@@ -24,7 +24,7 @@ Instead of a built-in `.backend = .raylib`, a project names this package:
     .backend_package = .{
         .name = "nullfixture",
         .repo = "github.com/labelle-toolkit/labelle-nullfixture-backend",
-        .version = "0.1.0",
+        .version = "0.4.0",
     },
     // ...
 }
