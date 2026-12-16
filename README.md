@@ -14,7 +14,7 @@ loop that exits cleanly), so it can validate the whole
 
 ## How a game uses it
 
-Instead of a built-in `.backend = .raylib`, a project names this package:
+Instead of a built-in `.backend = .bgfx`, a project names this package:
 
 ```zig
 .{

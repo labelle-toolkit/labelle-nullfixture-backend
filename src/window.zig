@@ -59,7 +59,7 @@ pub fn windowShouldClose() bool {
 }
 
 /// The null backend has no window, so it is never fullscreen. Provided for
-/// parity with the real backends (sokol/raylib/bgfx/sdl/wgpu) so the engine's
+/// parity with the real backends (sokol/bgfx/sdl/wgpu) so the engine's
 /// fullscreen API links and compiles cleanly against the headless backend.
 pub fn isFullscreen() bool {
     return false;
