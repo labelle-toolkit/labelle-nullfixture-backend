@@ -57,6 +57,10 @@ pub fn build(b: *std.Build) void {
                 .optimize = optimize,
             }),
         });
-        test_step.dependOn(&b.addRunArtifact(t).step);
+        const run_t = b.addRunArtifact(t);
+        // CI cross-compiles the tests for macOS (-Dtarget=*-macos): a binary
+        // this host cannot run is built and checked, then skipped.
+        run_t.skip_foreign_checks = true;
+        test_step.dependOn(&run_t.step);
     }
 }
