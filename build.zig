@@ -14,6 +14,7 @@ const std = @import("std");
 /// cleanly. No xvfb / display / GPU required.
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
+    const skip_foreign = b.option(bool, "skip-foreign", "Build but skip running tests for targets this host cannot execute") orelse false;
     const optimize = b.standardOptimizeOption(.{});
 
     // ── Gfx backend module ──────────────────────────────────────────
@@ -57,6 +58,12 @@ pub fn build(b: *std.Build) void {
                 .optimize = optimize,
             }),
         });
-        test_step.dependOn(&b.addRunArtifact(t).step);
+        const run_t = b.addRunArtifact(t);
+        // -Dskip-foreign (CI's macOS cross-compile): a test binary this host
+        // cannot run is built, then its run is skipped. Off by default, so a
+        // foreign -Dtarget without an emulator still fails instead of passing
+        // with no test run.
+        run_t.skip_foreign_checks = skip_foreign;
+        test_step.dependOn(&run_t.step);
     }
 }
